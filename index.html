@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026_4분기_매출실적_분석_최종.xlsx - Excel</title>
+  <link rel="stylesheet" href="styles.css?v=20261218d" />
+</head>
+<body>
+  <div class="excel-app" id="excelApp">
+    <!-- Top Green Title Bar -->
+    <header class="title-bar">
+      <div class="title-left">
+        <div class="quick-access">
+          <span class="qa-icon" title="자동 저장">●</span>
+          <span class="qa-icon" title="저장 (Ctrl+S)">💾</span>
+          <span class="qa-icon" title="실행 취소">↶</span>
+          <span class="qa-icon" title="다시 실행">↷</span>
+        </div>
+        <div class="doc-title" id="docTitle" contenteditable="true" spellcheck="false" title="클릭하여 파일명 수정">2026_4분기_매출실적_분석_최종.xlsx</div>
+        <span class="doc-saved-tag" id="docSavedTag">- 저장됨</span>
+      </div>
+
+      <div class="title-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="검색 (Alt+Q)" aria-label="검색" />
+      </div>
+
+      <div class="title-right">
+        <div class="user-badge" id="userBadge" contenteditable="true" spellcheck="false" title="클릭하여 이름 수정">김대리</div>
+        <div class="window-controls" aria-hidden="true">
+          <span>─</span>
+          <span>☐</span>
+          <span class="win-close">✕</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Ribbon Tabs -->
+    <nav class="ribbon-tabs">
+      <button class="tab-btn file-tab">파일</button>
+      <button class="tab-btn active">홈</button>
+      <button class="tab-btn">삽입</button>
+      <button class="tab-btn">페이지 레이아웃</button>
+      <button class="tab-btn">수식</button>
+      <button class="tab-btn">데이터</button>
+      <button class="tab-btn">검토</button>
+      <button class="tab-btn">보기</button>
+      <div class="ribbon-right-actions">
+        <button class="share-btn">공유</button>
+      </div>
+    </nav>
+
+    <!-- Ribbon Toolbar -->
+    <section class="ribbon-toolbar">
+      <div class="ribbon-group">
+        <div class="ribbon-group-body">
+          <button class="tool-big" id="pasteBtn" title="클립보드에서 엑셀 표 붙여넣기 (Ctrl+V)">📋<span>붙여넣기</span></button>
+          <div class="tool-col">
+            <button class="tool-sm" id="copyBtn" title="선택 영역 복사 (Ctrl+C)">📄 복사</button>
+            <button class="tool-sm" id="clearSelBtn" title="선택 영역 비우기 (Delete)">🧹 선택 비우기</button>
+            <button class="tool-sm" id="clearSheetBtn" title="현재 시트 전체 비우기">🗑 시트 비우기</button>
+          </div>
+        </div>
+        <div class="ribbon-group-label">클립보드</div>
+      </div>
+
+      <div class="ribbon-group">
+        <div class="ribbon-group-body">
+          <div class="tool-row">
+            <select class="font-select" id="fontFamilySelect" aria-label="글꼴">
+              <option value="Malgun Gothic">맑은 고딕</option>
+              <option value="Nanum Gothic">나눔고딕</option>
+              <option value="Calibri">Calibri</option>
+              <option value="Arial">Arial</option>
+            </select>
+            <select class="size-select" id="fontSizeSelect" aria-label="크기">
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12" selected>12</option>
+              <option value="14">14</option>
+              <option value="16">16</option>
+            </select>
+          </div>
+          <div class="tool-row">
+            <button class="tool-sq bold" id="boldBtn" title="굵게 (Ctrl+B)">가</button>
+            <button class="tool-sq italic" id="italicBtn" title="기울임꼴 (Ctrl+I)">가</button>
+            <button class="tool-sq underline" id="underlineBtn" title="밑줄 (Ctrl+U)">가</button>
+            <span class="sep"></span>
+            <label class="tool-sq color-tool" title="셀 배경색">
+              <span>🎨</span>
+              <input type="color" id="bgColorPicker" value="#e9f2ec" />
+            </label>
+            <label class="tool-sq color-tool" title="글자색">
+              <span style="color:#c00000;font-weight:700;">A</span>
+              <input type="color" id="textColorPicker" value="#222222" />
+            </label>
+          </div>
+        </div>
+        <div class="ribbon-group-label">글꼴</div>
+      </div>
+
+      <div class="ribbon-group">
+        <div class="ribbon-group-body">
+          <div class="tool-row">
+            <button class="tool-sq" id="alignLeftBtn" title="왼쪽 맞춤">⫷</button>
+            <button class="tool-sq" id="alignCenterBtn" title="가운데 맞춤">≡</button>
+            <button class="tool-sq" id="alignRightBtn" title="오른쪽 맞춤">⫸</button>
+            <span class="sep"></span>
+            <button class="tool-sm" id="autoFitBtn" title="열 너비 자동 맞춤">↔ 열 자동맞춤</button>
+          </div>
+          <div class="tool-row">
+            <button class="tool-sm" id="addRowBtn" title="행 추가">+ 행 추가</button>
+            <button class="tool-sm" id="addColBtn" title="열 추가">+ 열 추가</button>
+            <button class="tool-sm" id="resetSampleBtn" title="기본 샘플 데이터 복원">↺ 샘플 복원</button>
+          </div>
+        </div>
+        <div class="ribbon-group-label">맞춤 및 편집</div>
+      </div>
+
+      <div class="ribbon-group">
+        <div class="ribbon-group-body">
+          <div class="tool-row">
+            <select class="num-select" aria-label="표시 형식">
+              <option>회계</option>
+              <option>일반</option>
+              <option>통화</option>
+              <option>백분율</option>
+            </select>
+          </div>
+          <div class="tool-row">
+            <button class="tool-sq">₩</button>
+            <button class="tool-sq">%</button>
+            <button class="tool-sq">,</button>
+            <button class="tool-sq">.00</button>
+          </div>
+        </div>
+        <div class="ribbon-group-label">표시 형식</div>
+      </div>
+
+      <div class="ribbon-group">
+        <div class="ribbon-group-body">
+          <button class="tool-big">📊<span>조건부<br/>서식</span></button>
+          <button class="tool-big">▦<span>표 서식</span></button>
+          <button class="tool-big">Σ<span>자동 합계</span></button>
+        </div>
+        <div class="ribbon-group-label">스타일 및 편집</div>
+      </div>
+
+      <!-- Discreet Stealth Hint -->
+      <div class="ribbon-group stealth-group">
+        <div class="ribbon-group-body">
+          <button class="tool-big" id="bossBtn" title="보스 키: ESC 로 즉시 차트 위장">
+            📈<span>차트 보기<br/>(ESC)</span>
+          </button>
+        </div>
+        <div class="ribbon-group-label">분석 도구</div>
+      </div>
+    </section>
+
+    <!-- Formula Bar -->
+    <section class="formula-bar">
+      <input type="text" class="name-box" id="nameBox" value="B3" readonly aria-label="이름 상자" />
+      <div class="formula-icons">
+        <span title="취소">✕</span>
+        <span title="입력">✓</span>
+        <span class="fx" title="함수 삽입">fx</span>
+      </div>
+      <input type="text" class="formula-input" id="formulaInput" value="2026년 사업부별 분기 매출 실적 보고서 (단위: 백만원)" aria-label="수식 입력줄" />
+    </section>
+
+    <!-- Main Spreadsheet Viewport -->
+    <main class="sheet-viewport" id="sheetViewport">
+      <div class="grid-container" id="gridContainer">
+        <!-- Generated dynamically by app.js -->
+      </div>
+
+      <!-- Bottom-Left Floating Widget: Stealth Flash Brick Breaker / Disguise Chart -->
+      <aside class="widget-box" id="widgetBox" aria-label="하단 분석 위젯">
+        <!-- Resize handles for authentic Excel chart object feel -->
+        <span class="handle tl"></span>
+        <span class="handle tr"></span>
+        <span class="handle bl"></span>
+        <span class="handle br"></span>
+
+        <!-- GAME MODE -->
+        <div class="game-panel" id="gamePanel">
+          <div class="widget-header">
+            <div class="widget-title">
+              <span class="mini-dot"></span>
+              <span id="widgetTitleText">차트 1 - 분기별 탄력성 시뮬레이션</span>
+            </div>
+            <div class="widget-controls">
+              <button class="w-btn" id="themeToggleBtn" title="위장 색상 / 플래시 아케이드 색상 전환">🎨</button>
+              <button class="w-btn" id="soundToggleBtn" title="효과음 켜기/끄기 (기본 음소거)">🔇</button>
+              <button class="w-btn" id="pauseBtn" title="일시정지 (P)">⏸</button>
+              <button class="w-btn boss-x" id="hideGameBtn" title="보스 키: 즉시 차트로 위장 (ESC)">✕</button>
+            </div>
+          </div>
+
+          <div class="game-switcher" id="gameSwitcher" role="tablist" aria-label="미니게임 선택">
+            <button class="game-tab active" data-game="breaker">벽돌깨기</button>
+            <button class="game-tab" data-game="runner">점프런</button>
+            <button class="game-tab" data-game="doodle">두들점프</button>
+            <button class="game-tab" data-game="temple">템플런</button>
+            <button class="game-tab" data-game="snake">스네이크</button>
+            <button class="game-tab" data-game="dodge">피하기</button>
+          </div>
+
+          <div class="char-bar" id="charSwitcher" aria-label="캐릭터 선택">
+            <span class="char-label">캐릭터</span>
+            <button class="char-btn active" data-char="chiikawa" title="치이카와"><img src="assets/chiikawa.png" alt="" />치이카와</button>
+            <button class="char-btn" data-char="hachiware" title="하치와레"><img src="assets/hachiware.png" alt="" />하치와레</button>
+            <button class="char-btn" data-char="usagi" title="우사기"><img src="assets/usagi.png" alt="" />우사기</button>
+          </div>
+
+          <div class="dodge-size-bar hidden" id="dodgeSizeBar" aria-label="날아오는 물체 크기 조절">
+            <img src="assets/goblin.png" alt="" class="mini-goblin-icon" />
+            <span class="char-label">크기</span>
+            <input type="range" id="goblinSizeSlider" min="0.6" max="2.2" step="0.1" value="1.0" />
+            <span class="size-val" id="goblinSizeVal">1.0x</span>
+          </div>
+
+          <div class="game-hud">
+            <span id="hudStat1Wrap">STG <strong id="hudStage">1</strong></span>
+            <span>SCORE <strong id="hudScore">0</strong></span>
+            <span>BEST <strong id="hudBest">0</strong></span>
+            <span id="hudStat4Wrap">LIFE <strong id="hudLives">♥♥♥</strong></span>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="gameCanvas" width="380" height="250"></canvas>
+            <!-- Start / Pause / Game Over Overlay -->
+            <div class="game-overlay" id="gameOverlay">
+              <div class="overlay-card">
+                <img class="overlay-char-preview" id="overlayCharImg" src="assets/chiikawa.png" alt="선택 캐릭터" />
+                <div class="overlay-badge" id="overlayBadge">EXCEL ARCADE</div>
+                <h3 id="overlayTitle">CELL BREAKER</h3>
+                <p id="overlayDesc">마우스 또는 ←/→ 키로 패들 이동<br/>클릭 또는 SPACE 로 발사 · <strong>ESC 보스 키</strong></p>
+                <button class="play-btn" id="overlayActionBtn">게임 시작</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-footer">
+            <span id="powerupStatus">←/→ 또는 마우스 이동 · SPACE 발사</span>
+            <span class="boss-hint">ESC: 차트 위장</span>
+          </div>
+        </div>
+
+        <!-- BOSS KEY DISGUISE MODE (Fake Excel Chart) -->
+        <div class="disguise-panel hidden" id="disguisePanel">
+          <div class="disguise-header" id="disguiseHeader" title="더블클릭 또는 ESC로 복귀">
+            <span>2026 분기별 매출 추이 (단위: 백만원)</span>
+            <span class="disguise-legend">
+              <i class="lg-bar"></i>실적
+              <i class="lg-line"></i>목표
+            </span>
+          </div>
+          <canvas id="fakeChartCanvas" width="380" height="265"></canvas>
+          <div class="disguise-footer">
+            <span>출처: 재무기획팀 내부 데이터 (자동 갱신됨)</span>
+            <span class="subtle-return" id="subtleReturnBtn" title="클릭 또는 ESC">계열 1</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Sheet Tabs Bar -->
+    <footer class="sheet-tabs-bar">
+      <div class="tab-nav-arrows">
+        <span>◀</span>
+        <span>▶</span>
+      </div>
+      <div class="sheet-tabs" id="sheetTabs">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+      <div class="h-scrollbar-mock">
+        <div class="h-thumb"></div>
+      </div>
+    </footer>
+
+    <!-- Excel Status Bar -->
+    <footer class="status-bar">
+      <div class="status-left">
+        <span id="statusReady">준비</span>
+        <span class="status-sep">|</span>
+        <span class="status-stealth-tip" id="statusTip">접근성: 양호</span>
+      </div>
+      <div class="status-right">
+        <span id="statusStats">평균: 1,428.5 &nbsp;&nbsp; 개수: 12 &nbsp;&nbsp; 합계: 17,142</span>
+        <span class="status-views">
+          <span>▦</span>
+          <span>📄</span>
+          <span>▤</span>
+        </span>
+        <span class="zoom-control">
+          <span>－</span>
+          <span class="zoom-track"><span class="zoom-knob"></span></span>
+          <span>＋</span>
+          <span>100%</span>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js?v=20261218d"></script>
+</body>
+</html>
